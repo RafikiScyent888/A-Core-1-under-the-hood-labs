@@ -11,11 +11,9 @@ Repo: `A-Core-1-under-the-hood-labs`
 
 ## How to deliver work
 
-**Never push to GitHub. Deliver finished work as a zip file.** The owner
-uploads everything themselves. Commit locally so the history and messages are
-there, zip the repo excluding `.git`, and say which files actually changed —
-separating what the site needs to run from documentation and tooling. One zip
-per repo. Never run `git push`, and don't offer to or ask for credentials.
+**Push to GitHub after each verified change** (the owner, 30 September 2026: "Change 'never push' to push to Git after each change
+is made"; `/root/.claude/CLAUDE.md` holds the rule and wins over this file). Zips only when the owner asks for one: one per repo,
+excluding `.git`, saying which files changed (what the site needs to run, apart from documentation and tooling).
 
 ## What this is, and what it is NOT
 
@@ -1689,3 +1687,25 @@ a claim about what matters.
    A caddy coloured by drive state turns the row into a child's abacus; a
    panel coloured by array health turns the power button red when a disk
    dies. Both happened on the first cut. Lamps are their own parts.
+
+## The accreditation pass (14 December 2026)
+
+The owner asked what was next for accreditation and said yes to the program footer on every site. Every page was measured as it
+opens (desk and phone), after every press, with every control reached by Tab and hovered, on a device set to dark, with each theme saved, and
+for footers, covers, overlap, width and outside fetches. Before: 0 of 341 runs under the floor in every state (as it opens, on a dark device, with each theme saved; it starts dark whatever the device says, so the saved light theme is the one state nothing else measures), none after presses or with focus and hover; covers, overlap, width and outside fetches clear. Only the program footer was missing; after: 0 of 350 in every state.
+- **The program footer** at the end of the page. The page's own footer (the program's name, the link to the Core 1 Field
+  Service Center, the short disclaimer) stays, as an `<aside class="bot">` just above it; `footer.bot` became `aside.bot`.
+- Every check this lab already had (16 files in `verify/`) named the browser where the November rebuild moved it from; each now takes
+  `CHROME` first, then `/opt/pw-browsers/chromium`.
+- **Found by the gate (20 December 2026), in the suite, not the site:** `verify/verify.mjs` calls three scripts that never came up
+  with this repo's first upload (28 September 2026) and exist nowhere else: `wear-frame.mjs` ("wear framing"), `six-options.mjs`
+  ("six options") and `stage-machines.mjs` ("every stage has a machine", and calibrated). Each crashed. The suite now prints them as
+  `SKIP ... not in this repo` and names them in its last line, never as a pass; a script that is here and fails still fails. If the
+  owner has them from the September zip, put them back in `verify/` and they run again. `assign-multi.mjs` served a folder from an
+  older container (`/home/user/rafikiscyent888/...`), so every page was missing and it crashed: it now serves the repo it sits in, and
+  passes.
+
+## Checks: `verify/` (need Playwright and Chromium; not needed to run the site)
+
+`bash verify/all.sh` runs the program's tools on every page (see CySA-Sims' and Network-Sims' CLAUDE.md for how each works and was
+calibrated), then the checks this site already had.

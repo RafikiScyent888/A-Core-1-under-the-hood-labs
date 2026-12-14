@@ -41,7 +41,7 @@ const srv = createServer((q, r) => {
 });
 await new Promise((r) => srv.listen(0, r));
 const PORT = srv.address().port;
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium",
   args: ["--headless=new","--use-gl=swiftshader","--enable-unsafe-swiftshader"] });
 
 const LABS = ["printer","build","raid","power","wap","mobile","net","display"];

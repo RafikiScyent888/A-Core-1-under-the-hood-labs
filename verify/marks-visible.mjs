@@ -24,7 +24,7 @@ catch (e) {
   try { ({ chromium } = await import("/opt/node22/lib/node_modules/playwright/index.mjs")); }
   catch (e2) { console.error("Playwright not found."); process.exit(2); }
 }
-const B = { executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+const B = { executablePath: process.env.CHROME || "/opt/pw-browsers/chromium",
   args: ["--headless=new", "--use-gl=swiftshader", "--enable-unsafe-swiftshader"] };
 const PAGE = process.argv[2];
 /* The module to stub in. Defaults to the wear bench, which is what this

@@ -30,7 +30,7 @@ const srv = createServer((q, r) => { const p = join(ROOT, decodeURIComponent(q.u
 await new Promise((r) => srv.listen(0, r));
 const PORT = srv.address().port;
 const { SHOWROOM } = await import(ROOT + "/assets/bench-room.js");
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+const b = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium",
   args: ["--headless=new","--use-gl=swiftshader","--enable-unsafe-swiftshader"] });
 /* the dock caps its canvas at 760, so these are the widths it really gets */
 const WIDTHS = [319, 480, 697, 760];

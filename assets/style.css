@@ -357,7 +357,7 @@ header.top p  { margin: 0.4rem 0 0; color: var(--ink-dim); max-width: 44rem; }
 }
 .notyet strong { color: var(--ink); }
 
-footer.bot { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 0.9rem; }
+aside.bot { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 0.9rem; }
 
 @media (max-width: 560px) {
   .picker select { min-width: 100%; }

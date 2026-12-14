@@ -48,7 +48,7 @@ const PORT = srv.address().port;
 
 const LABS = ["printer", "build", "raid", "power", "wap", "mobile", "net", "display"];
 const b = await chromium.launch({
-  executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+  executablePath: process.env.CHROME || "/opt/pw-browsers/chromium",
   args: ["--headless=new", "--use-gl=swiftshader", "--enable-unsafe-swiftshader"] });
 
 let bare = [], ctxBad = [];

@@ -57,6 +57,7 @@ function serve() {
 }
 
 const results = [];
+const skipped = [];
 function record(name, ok, detail) {
   results.push({ name, ok, detail });
   console.log(`${ok ? "PASS" : "FAIL"}  ${name.padEnd(14)}  ${detail}`);
@@ -64,7 +65,7 @@ function record(name, ok, detail) {
 
 const srv = await serve();
 const browser = await chromium.launch({
-  executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+  executablePath: process.env.CHROME || "/opt/pw-browsers/chromium",
   args: ["--headless=new", "--use-gl=swiftshader", "--enable-unsafe-swiftshader"],
 });
 
@@ -1078,11 +1079,15 @@ import { spawnSync } from "child_process";
  ["borders", "borders.mjs", []],
  ["borders calibrated", "borders.mjs", ["--calibrate"]]]
   .forEach(function ([name, file, args]) {
+  /* Three of these scripts (wear-frame, six-options, stage-machines) never came up with the repo's first upload (28 September
+     2026) and exist nowhere else. A script that is not in the repo is reported as SKIP with that reason, never as a pass; one
+     that is here and fails still fails. */
+  if (!existsSync(join(ROOT, "verify", file))) { skipped.push(name); console.log(`SKIP  ${name.padEnd(14)}  verify/${file} is not in this repo`); return; }
   const r = spawnSync(process.execPath, [join(ROOT, "verify", file)].concat(args), { encoding: "utf8" });
   const out = ((r.stdout || "") + (r.stderr || "")).trim().split("\n");
   record(name, r.status === 0, out[out.length - 1] || "no output");
 });
 
 const bad = results.filter((r) => !r.ok).length;
-console.log(`\n${results.length} checks ran, ${bad ? bad + " FAILED" : "all passed"}.`);
+console.log(`\n${results.length} checks ran, ${bad ? bad + " FAILED" : "all passed"}.${skipped.length ? ` ${skipped.length} skipped, their scripts not in this repo: ${skipped.join(", ")}.` : ""}`);
 process.exit(bad ? 1 : 0);

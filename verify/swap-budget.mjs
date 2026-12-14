@@ -29,7 +29,7 @@ await new Promise(r => srv.listen(0, r));
 const PORT = srv.address().port;
 
 const { chromium } = await import("/opt/node22/lib/node_modules/playwright/index.mjs");
-const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+const br = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium",
   args: ["--headless=new","--use-gl=swiftshader","--enable-unsafe-swiftshader"] });
 
 const trouble = [];

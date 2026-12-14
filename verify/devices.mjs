@@ -64,7 +64,7 @@ if (PROFILES.length < 4) {
 }
 
 const b = await chromium.launch({
-  executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+  executablePath: process.env.CHROME || "/opt/pw-browsers/chromium",
   args: ["--headless=new", "--use-gl=swiftshader", "--enable-unsafe-swiftshader"] });
 
 const TAP_FLOOR = 40;            /* CSS px; WCAG's floor is 24, these students need more */
