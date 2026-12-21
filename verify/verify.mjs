@@ -37,6 +37,9 @@ import { createServer } from "http";
 import { readFileSync, existsSync } from "fs";
 import { extname, join, dirname } from "path";
 import { fileURLToPath } from "url";
+/* The instructor PIN is kept out of this public repo (only a hash of it is in instructor.js): run with CWP_PIN set to it. */
+const PIN = process.env.CWP_PIN;
+if (!PIN) { console.error("Set CWP_PIN to the instructor PIN to run this suite (it is kept out of this public repo)."); process.exit(2); }
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 8732;
@@ -360,7 +363,7 @@ async function contrast(p, within) {
       fails.push(`${theme} PIN ${x.got}:1 needs ${x.need} at ${x.px}px "${x.text.slice(0, 30)}"`));
 
     /* unlocked: the job sheet, which loads all eight lab modules */
-    await q.fill("#pin-in", "3693");
+    await q.fill("#pin-in", PIN);
     await q.click(".pin-acts .btn.primary");
     await q.waitForFunction(() => document.querySelectorAll("#insSheet .ins-jobs").length >= 8,
       { timeout: 90000 }).catch(() => {});
@@ -943,9 +946,16 @@ srv.close();
    --------------------------------------------------------------------- */
 import { spawnSync } from "child_process";
 [["wear framing", "wear-frame.mjs", []],
+ /* Both directions (21 December 2026, rewritten with the other two below): every wear shape at every rung at four canvas
+    widths; --calibrate hands every view a fitWidth of 1, which must put them back to clipping. */
+ ["wear framing calibrated", "wear-frame.mjs", ["--calibrate"]],
  ["wear reachable", "wear-reach.mjs", ["600"]],
  ["hint reset", "reset-guides.mjs", []],
  ["six options", "six-options.mjs", ["80"]],
+ /* Both directions. Six options, one right, unique keys and words, a reason on every wrong one, and the right answer spread
+    over the six slots rather than learnable by position. --calibrate plants six faults in a copy of assets/ (seven options,
+    two right, a wrong option with no reason, five options, the right answer always first, one question left unplaced). */
+ ["six options calibrated", "six-options.mjs", ["--calibrate"]],
  /* Both directions. The check on its own only proves the signs read
     today; --calibrate plants three signs that ignore their own state and
     proves the check would notice. It has already caught a fan drawn as a
@@ -998,9 +1008,11 @@ import { spawnSync } from "child_process";
     the objective coverage map, so a stage going without a machine is a
     decision somebody wrote down rather than something that happened
     quietly. It also refuses a bench that mounts no canvas, and a bench
-    with no controls at all unless it is one of the four deliberately
-    unmarked ones where naming the part IS the question. --calibrate
-    proves the missing arm can fire. */
+    with no controls at all unless it is one of the eight deliberately
+    unmarked ones, each listed in stage-machines.mjs with its lab's own
+    reason (naming the part IS the question, or the bench shows the
+    student's own work and must not judge it). --calibrate plants four
+    faults, one per arm, and each must fire. */
  ["every stage has a machine", "stage-machines.mjs", []],
  ["every stage has a machine calibrated", "stage-machines.mjs", ["--calibrate"]],
  /* Both directions. `bench framing` above asks frustumOK whether a part
@@ -1080,8 +1092,8 @@ import { spawnSync } from "child_process";
  ["borders calibrated", "borders.mjs", ["--calibrate"]]]
   .forEach(function ([name, file, args]) {
   /* Three of these scripts (wear-frame, six-options, stage-machines) never came up with the repo's first upload (28 September
-     2026) and exist nowhere else. A script that is not in the repo is reported as SKIP with that reason, never as a pass; one
-     that is here and fails still fails. */
+     2026); they were rewritten on 21 December 2026 from this file's notes and the code. A script that is not in the repo is
+     still reported as SKIP with that reason, never as a pass; one that is here and fails still fails. */
   if (!existsSync(join(ROOT, "verify", file))) { skipped.push(name); console.log(`SKIP  ${name.padEnd(14)}  verify/${file} is not in this repo`); return; }
   const r = spawnSync(process.execPath, [join(ROOT, "verify", file)].concat(args), { encoding: "utf8" });
   const out = ((r.stdout || "") + (r.stderr || "")).trim().split("\n");

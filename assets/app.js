@@ -887,7 +887,7 @@ if (readingHost) mountToggle(readingHost);
 const themeHost = document.getElementById("theme");
 if (themeHost) mountThemeToggle(themeHost);
 
-/* Instructor mode, PIN 3693. The toggle sits with the other two settings;
+/* Instructor mode (its PIN is checked in instructor.js). The toggle sits with the other two settings;
    what it unlocks is the job sheet below and the answers inside a running
    lab. Turning it on or off redraws both, so nothing is left on screen
    after the PIN is turned off — a panel that outlived the mode would be

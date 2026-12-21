@@ -14,6 +14,7 @@
    means the defect and its cause can never drift apart.
    ===================================================================== */
 import { rng } from "./rng.js";
+import { placeAnswers } from "./options.js";
 import { showroomBench, SHOWROOM } from "./bench-showroom.js";
 import { siteBench, rearBench, volumeBench, kitBench, mfpBench, floorBench, SITES } from "./bench-office.js";
 import { thermalBench, partWords, PARTS as THERMAL_PARTS } from "./bench-thermal.js";
@@ -2110,7 +2111,11 @@ function floorPanel() {
   };
 }
 
-export function buildStage(key, s) {
+/* What a student is shown: the stage as written, with every right answer
+   moved off the slot it was typed in (placeAnswers, in options.js). */
+export function buildStage(key, s) { return placeAnswers(buildStageAsWritten(key, s), s); }
+
+function buildStageAsWritten(key, s) {
   const T = s.type;
 
   if (key === "brief") {

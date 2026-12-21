@@ -30,7 +30,7 @@ import { videoBench } from "./bench-video.js";
 import { screenBench } from "./bench-screen.js";
 import { VIDEO_CASES, VIDEO_OPTS } from "./conn-cases.js";
 import { PANEL_CASES, PANEL_OPTS, PROJ_CASES, PROJ_OPTS } from "./screen-cases.js";
-import { sixOptions } from "./options.js";
+import { sixOptions, placeAnswers } from "./options.js";
 
 /* A bench panel with its controls mapped straight off the parts, so a
    part added to a model cannot go missing from the list beside it. */
@@ -498,7 +498,11 @@ function stackPanel(s, opts) {
 
 /* --------------------------------------------------------------------- */
 
-export function buildStage(key, s) {
+/* What a student is shown: the stage as written, with every right answer
+   moved off the slot it was typed in (placeAnswers, in options.js). */
+export function buildStage(key, s) { return placeAnswers(buildStageAsWritten(key, s), s); }
+
+function buildStageAsWritten(key, s) {
 
   /* ---- 3.1 : which panel ---------------------------------------------- */
   if (key === "panel") {
@@ -1000,7 +1004,20 @@ export function buildStage(key, s) {
           "One of these replaces far more than has actually failed, and one replaces less. Only " +
             "one names the thing you found."
         ],
-        options: [
+        /* NO WRONG OPTION MAY NAME THE PART THAT WAS FOUND (21 December 2026).
+
+           The wrong options include "Replace the driver board" and "Replace
+           the backlight assembly", and on a driver-board or backlight job the
+           right answer read EXACTLY the same, so a student was shown the same
+           words twice, one marked right and one wrong. On a power-board job
+           "Replace the power board \u2014 it is usually that" was marked wrong
+           with "on this unit it is not what you found", which on that unit it
+           was. verify/six-options.mjs found it (two options read the same, on
+           a third of jobs). Each wrong option now says which part it names,
+           the one naming the part that failed is left out, and the field is
+           made up to six from what is left. */
+        options: (function () {
+          const pool = [
           { key: "right", correct: true,
             label: "Replace " + s.fault.part,
             why: "Yes. That is what failed, and naming it is what lets them compare your quote " +
@@ -1011,19 +1028,27 @@ export function buildStage(key, s) {
           { key: "cable2", correct: false, label: "Try a different cable and see",
             why: "You have already found the fault. Sending them away to experiment is how a " +
               "one-visit job becomes three." },
-          { key: "psu2", correct: false, label: "Replace the power board — it is usually that",
+          { key: "psu2", correct: false, part: "the power board", label: "Replace the power board — it is usually that",
             why: "“Usually” is not a diagnosis, and on this unit it is not what you found." }
         ,
-            { key: "board", label: "Replace the driver board", correct: false,
+            { key: "board", label: "Replace the driver board", correct: false, part: "the driver board",
               why: "The right answer for banding or a dead column, which is why it belongs here " +
                 "\u2014 and it is not what the torch showed you. Match the part to the evidence, " +
                 "not to the commonest fault." },
-            { key: "backlight2", label: "Replace the backlight assembly", correct: false,
+            { key: "backlight2", label: "Replace the backlight assembly", correct: false, part: "the backlight assembly",
               why: "The other half of the pair this entire lab turns on: a dark panel and a dead " +
                 "backlight are identical from the front, are different parts, and cost very " +
                 "different money. The torch test is what separates them \u2014 go back to what " +
-                "it showed." }
-          ],
+                "it showed." },
+            { key: "panel2", label: "Replace the panel", correct: false, part: "the panel",
+              why: "Not what your tests found. The panel is the part people blame first because it " +
+                "is the part they look at, and it is the dearest thing in the monitor \u2014 quote " +
+                "it only when the evidence is on the panel itself: dead pixels, burn-in, a crack." }
+          ];
+          return sixOptions(pool.filter(function (o) {
+            return o.correct || o.part !== s.fault.part;
+          }), s.seed + 1009);
+        })(),
         explain: "Name the part. It is the difference between a quote and a guess."
       }]
     };

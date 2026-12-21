@@ -1305,6 +1305,32 @@ deterministic from the scenario, and it **places the right answer at a slot
 derived from its own score**: an earlier cut let the correct option land last
 in 41% of seeds, which is a pattern a student learns instead of the content.
 
+**That covered only the questions built through `sixOptions`; the rest were
+written in a fixed order (21 December 2026).** The rewritten
+`verify/six-options.mjs` found 29 questions with the right answer first on
+every job and 7 more nearly always in one place: 45% of all right answers sat in
+slot 1, where a fair spread is 17%. So every lab's `buildStage` now passes its
+stage through `placeAnswers(stage, s)` (in `options.js`): on every `choice`
+question and every probe's `then` choice it lifts the right option out and puts
+it back at a slot set by the job's seed and the question's key (`placeRight`).
+The wrong options keep their written order, so a hint or a reason never moves
+away from its option; the same job always puts it in the same place; and
+answers and struck options are kept by option key, so a parked job comes back
+as it was. Now 1,372 / 1,344 / 1,350 / 1,404 / 1,327 / 1,393 right answers by
+slot over 8,190 questions, and none always in one place.
+
+Two duplicates it found, both fixed the same day:
+- **Display, "What do you tell them they need?" (`dp-quote`).** The quote's
+  wrong options were a fixed list holding "Replace the backlight assembly" and
+  "Replace the driver board", so on those two faults the right answer was on
+  the screen twice, once marked right and once marked wrong; on a power-board
+  job a wrong option said the power board was "usually" not it, with a false
+  reason. Four of the six named jobs, the first among them. The pool now leaves
+  out the wrong option for the part the tests found and gains a near miss,
+  "Replace the panel" (the part people blame first), so every fault has five.
+- **WAP survey (`wp-survey`, its `then` choice):** two options shared the key
+  `ap`, so a wrong pick marked both. The AP's-own-radio option is `aprad` now.
+
 ## The eleven showroom machines have NAMED PARTS
 
 The model dock puts the lab's own machine in front of the student on every step
@@ -1406,7 +1432,7 @@ reload. `--calibrate` breaks the wiring at TWO points — the shell's `onDone`
 hook and the parked-drop inside `finish` — because the first two claims fail
 independently and a single break would leave one arm untested and looking green.
 
-## Instructor mode — PIN 3693
+## Instructor mode
 
 The standing rule names this PIN and every other site in the family has a mode
 behind it. This repo had the number in a comment and **no implementation at
@@ -1423,11 +1449,21 @@ picker**: every job now has a stable name and a stable seed, identical on every
 student's screen, so "everyone do the Continental Freightways job" is a thing
 that can be said to a room.
 
-**The PIN is not security and the file says so out loud.** It is four digits in
-a static file served from GitHub Pages. That is fine, and the reason it is fine
+**The PIN is not security and the file says so out loud.** It is four digits
+checked by a static file served from GitHub Pages. That is fine, and the reason it is fine
 decides what may go behind it: the PIN keeps the answers out of a student's WAY,
 not out of their reach, so nothing goes behind it that would hurt anybody who
 looked — no personal data, no marks, nothing about another student.
+
+**The PIN itself is not in this repo (21 December 2026).** This repo is public,
+and the PIN was in plain text in six of its files (`instructor.js`, `app.js`,
+`index.html`, the README, this file and `verify/verify.mjs`). Now
+`instructor.js` keeps only an FNV-1a hash of it (`PIN_HASH`, `pinOk`, the same
+function and salt as Patch Bay, the SOC and the Core 2 laptop), and
+`verify/verify.mjs` reads it from `CWP_PIN`: run the suite with `CWP_PIN` set to
+the PIN in the owner's standing instructions. Older commits still hold it;
+removing it from history needs a force-push to `main`, not done without the
+owner's word.
 
 **It does not persist.** A `let`, not localStorage, so it is gone on reload —
 these are shared classroom machines, and a mode that survived the instructor
@@ -1449,7 +1485,8 @@ worse than no key: it gets said out loud to a room.
   not by reading declared colours — a gradient background has no
   `background-color` to walk up to, and a checker that reads the cascade
   measures white text against white.
-- **Instructor PIN: 3693.**
+- **Instructor PIN:** in the owner's standing instructions, never in this public
+  repo (only its hash, in `assets/instructor.js`).
 - **"Each time I add something new, add 5 additional scenarios on top of what
   is already built."**
 - No build step, no framework, no runtime fetches. It must work from a memory
@@ -1503,7 +1540,7 @@ assets/app.js           Shell logic: tabs, length, progress memory
 assets/lab-*.js         One module per lab: generator, stages, grading, hints
 assets/scenarios.js     The six named jobs a lab offers, read off the generator
 assets/storage.js       The storage room: jobs parked, and jobs finished
-assets/instructor.js    Instructor mode, PIN 3693 — job sheet and answers
+assets/instructor.js    Instructor mode — job sheet and answers (the PIN as a hash)
 assets/theme.js         Light and dark, dark by default, both AAA
 verify/                 Verification suite — run before every delivery
 ```
@@ -1699,13 +1736,42 @@ for footers, covers, overlap, width and outside fetches. Before: 0 of 341 runs u
   `CHROME` first, then `/opt/pw-browsers/chromium`.
 - **Found by the gate (20 December 2026), in the suite, not the site:** `verify/verify.mjs` calls three scripts that never came up
   with this repo's first upload (28 September 2026) and exist nowhere else: `wear-frame.mjs` ("wear framing"), `six-options.mjs`
-  ("six options") and `stage-machines.mjs` ("every stage has a machine", and calibrated). Each crashed. The suite now prints them as
-  `SKIP ... not in this repo` and names them in its last line, never as a pass; a script that is here and fails still fails. If the
-  owner has them from the September zip, put them back in `verify/` and they run again. `assign-multi.mjs` served a folder from an
+  ("six options") and `stage-machines.mjs` ("every stage has a machine", and calibrated). Each crashed. The suite printed them as
+  `SKIP ... not in this repo`, never as a pass. **Rewritten 21 December 2026** (below). `assign-multi.mjs` served a folder from an
   older container (`/home/user/rafikiscyent888/...`), so every page was missing and it crashed: it now serves the repo it sits in, and
   passes.
+
+## The three lost checks, rewritten (21 December 2026)
+
+The owner: "Rewrite them show me a preview before building and pushing", then, after the preview, "Build and push all". Written from
+this file's notes and the code, each calibrated with planted faults, and run in `node verify/verify.mjs` in both directions:
+
+- **`wear-frame.mjs` ("wear framing")**: every wear shape (`SHAPE_KEYS` in `bench-wear.js`, 14) at every rung, plus the roller with
+  bands, on its own page per shape, at canvas widths 319, 480, 697 and 889px: `frustumOK().out` must be empty, and a view that cannot
+  be measured fails. 232 of 232 views pass. `--calibrate` gives every view a `fitWidth` of 1: 224 of 232 clip. (The historical fault,
+  a `fitWidth` equal to the board's width, no longer clips anything since the fit stopped being clamped by `max`, so it is not the
+  plant.)
+- **`six-options.mjs` ("six options")**: runs in Node over 80 seeds plus every named job. Every `choice` question and every probe's
+  `then` choice: exactly six options, exactly one right, keys unique, words unique, none empty, a reason on every wrong one; a question
+  built 12 times or more may not put its right answer in one slot more than half the time, and no slot may hold more than a third of
+  all right answers. `--calibrate` copies `assets/` to a temporary folder and plants six faults there (seven options, two right, a
+  wrong option with no reason, five options, the right answer always first, one question left unplaced); all six caught. Before the
+  fixes above it failed on 35 of 98 questions; it passes now.
+- **`stage-machines.mjs` ("every stage has a machine")**: drives every stage of every lab at Project length on all six named jobs
+  (85 stages, 510 visits): each stage has something to look at (a live canvas), every bench it mounts has a canvas and has not fallen
+  back, and every bench names at least one part as a control, unless it is one of the eight listed in `UNMARKED`, each with its own
+  lab's reason: Display `diagnose`, Mobile `digitizer`, `panelpart` and `firststep` (naming the part is the question); Build
+  `twobuilds` and `swap`, Power `chain` (the bench shows the student's own work and must not judge it); Mobile `power` (the healthy
+  cell, drawn to be ruled out by looking). The old note said four; the code has eight, each for a reason. A listed bench that does name
+  parts, or a listed stage never reached, fails as stale. `--calibrate` plants one fault per arm at the wire (the resting machine
+  taken away, `mountScene` returning nothing, the part controls renamed, a stale `UNMARKED` entry): 4 of 4 caught.
+  `STAGE_MACHINES_TRACE=1` prints a line per job.
+
+Known, not changed: 21 questions show "Right. Right." when answered, because their reason begins "Right" and the runner adds "Right. "
+before it (e.g. RAID `parity-what`).
 
 ## Checks: `verify/` (need Playwright and Chromium; not needed to run the site)
 
 `bash verify/all.sh` runs the program's tools on every page (see CySA-Sims' and Network-Sims' CLAUDE.md for how each works and was
-calibrated), then the checks this site already had.
+calibrated), then the checks this site already had. Run it with `CWP_PIN` set to the instructor PIN (the suite unlocks instructor
+mode; the PIN is kept out of this public repo).

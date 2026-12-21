@@ -70,3 +70,54 @@ export function sixOptions(opts, salt) {
   out.splice(score(correct) % WANT, 0, correct);
   return out;
 }
+
+/* =====================================================================
+   THE RIGHT ANSWER HAS NO HOME SLOT (21 December 2026).
+
+   sixOptions places the right answer by its own score, but only questions
+   built by mapping over a list go through it. A question written out by
+   hand lists its options in the order somebody typed them, and that order
+   was nearly always "the right one first": verify/six-options.mjs, the
+   day it was rewritten, found 29 of the 98 single-choice questions with
+   the right answer first on every scenario, and eight more held to one or
+   two slots. Across all of them the first slot held 45% of the right
+   answers. A student who works that out stops reading.
+
+   So every lab passes what it builds through placeAnswers on the way
+   out. The right option is lifted out and put back at a slot derived
+   from the scenario's seed and the question's own key; the wrong ones
+   keep the order they were written in. Deterministic, like everything
+   else here: the same job always shows the same question the same way,
+   so it can be talked through and reproduced. Answers are kept by key,
+   never by position, so a parked job resumes with every answer intact.
+   ===================================================================== */
+export function placeRight(opts, salt) {
+  const list = (opts || []).slice();
+  const idx = list.findIndex(function (o) { return o.correct; });
+  if (idx === -1 || list.length < 2) return list;
+  const right = list.splice(idx, 1)[0];
+  list.splice(scoreFor(salt)(right) % (list.length + 1), 0, right);
+  return list;
+}
+
+/* Every single-choice question in a built stage: a `choice`, and the
+   `choice` a `probe` asks once the readings are in (held under `then`).
+   The salt mixes the seed with the question's key, so two questions on
+   one stage do not move in step. */
+export function placeAnswers(stage, s) {
+  if (!stage || !stage.questions) return stage;
+  const seed = (s && s.seed) || 0;
+  function salted(key) {
+    let h = seed % 9973;
+    const k = String(key || "");
+    for (let i = 0; i < k.length; i++) h = (h * 33 + k.charCodeAt(i)) % 9973;
+    return h;
+  }
+  stage.questions.forEach(function (q) {
+    if (q.kind === "choice" && q.options) q.options = placeRight(q.options, salted(q.key));
+    else if (q.kind === "probe" && q.then && q.then.kind === "choice" && q.then.options) {
+      q.then.options = placeRight(q.then.options, salted(q.key + "/then"));
+    }
+  });
+  return stage;
+}

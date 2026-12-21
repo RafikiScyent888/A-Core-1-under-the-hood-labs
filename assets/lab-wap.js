@@ -24,7 +24,7 @@ import { netBench, HOPS } from "./bench-net.js";
 import { apBench } from "./bench-ap.js";
 import { INSTALL_CASES, INSTALL_OPTS,
          ANTENNA_CASES, ANTENNA_OPTS } from "./wap-cases.js";
-import { sixOptions } from "./options.js";
+import { sixOptions, placeAnswers } from "./options.js";
 
 /* ------------------------------------------------------------------
    Materials, with the attenuation they add to a path crossing them.
@@ -576,7 +576,11 @@ function floorPanel(s, opts) {
   };
 }
 
-export function buildStage(key, s) {
+/* What a student is shown: the stage as written, with every right answer
+   moved off the slot it was typed in (placeAnswers, in options.js). */
+export function buildStage(key, s) { return placeAnswers(buildStageAsWritten(key, s), s); }
+
+function buildStageAsWritten(key, s) {
 
   if (key === "brief") {
     return {
@@ -670,7 +674,7 @@ export function buildStage(key, s) {
                 "worth recognising. These three readings are not even \u2014 compare them again " +
                 "and note how much they differ, because noise falls off with distance from " +
                 "whatever makes it." },
-            { key: "ap", label: "The AP's own radio is faulty \u2014 it is hearing noise that is not there",
+            { key: "aprad", label: "The AP's own radio is faulty \u2014 it is hearing noise that is not there",
               correct: false,
               why: "Possible, and testable: a second meter, or the same AP moved, would show it. " +
                 "But a faulty radio reports the same noise wherever you stand it, and these " +

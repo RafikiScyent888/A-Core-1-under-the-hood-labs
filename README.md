@@ -102,13 +102,14 @@ every machine — they are derived from the lab rather than drawn at random. So 
 class can be set the same one by name: "everyone do the Continental Freightways
 printer job." The first in the list loads if nobody chooses.
 
-**Instructor mode, PIN 3693**, sits beside the reading and theme settings. It
-shows the job sheet — every lab's six jobs with their seeds and the objectives
-that lab covers — and, inside a running lab, the answers for the stage on
-screen. It is off again as soon as the page reloads, because these are shared
-machines. The PIN is four digits in a file anybody can read and the site says so
-on the prompt: it keeps the answers out of a student's *way*, not out of their
-reach, so nothing is behind it that would hurt anybody who looked.
+**Instructor mode**, behind the instructor PIN, sits beside the reading and
+theme settings. It shows the job sheet — every lab's six jobs with their seeds
+and the objectives that lab covers — and, inside a running lab, the answers for
+the stage on screen. It is off again as soon as the page reloads, because these
+are shared machines. The PIN is four digits checked by a file anybody can read
+(only a hash of it is kept in this public repo) and the site says so on the
+prompt: it keeps the answers out of a student's *way*, not out of their reach,
+so nothing is behind it that would hurt anybody who looked.
 
 ## The storage room
 

@@ -1,10 +1,10 @@
 /* =====================================================================
-   INSTRUCTOR MODE — PIN 3693.
+   INSTRUCTOR MODE.
 
    The standing rule across the whole Cyber Warrior Program names this
    PIN, and every other site in the family has a mode behind it. This
    repo had the number written down in a comment and no implementation
-   at all: `grep -rn "3693" assets/` returned prose and nothing else.
+   at all: a search for it in assets/ returned prose and nothing else.
 
    ---------------------------------------------------------------------
    WHAT IT IS FOR HERE, AND IT IS NOT THE SAME AS THE FIELD SERVICE
@@ -36,9 +36,13 @@
    ---------------------------------------------------------------------
    THE PIN IS NOT SECURITY AND THIS FILE SAYS SO OUT LOUD
 
-   It is four digits in a static JavaScript file served from GitHub
-   Pages. Anybody who opens the developer tools has it, and a student who
-   wants the answer key badly enough will find it in ninety seconds.
+   It is four digits checked by a static JavaScript file served from
+   GitHub Pages. Since 21 December 2026 only a hash of it is kept here
+   (FNV-1a, the same as Patch Bay and the program's other sites), because
+   the PIN in plain text in this public repo was handing it to anybody
+   who searched GitHub. But a hash of four digits is ten thousand guesses
+   away from the answer, and a student who wants the answer key badly
+   enough will still find it in ninety seconds.
 
    That is FINE, and the reason it is fine decides what may go behind it.
    The PIN keeps the answers out of a student's WAY, not out of their
@@ -55,7 +59,13 @@
    convenient is the one place it would do harm.
    ===================================================================== */
 
-const PIN = "3693";
+/* Only a hash of the instructor PIN is kept in this public file (FNV-1a, as Patch Bay and the program's other sites). */
+const PIN_HASH = 1166938428;
+function pinOk(v) {
+  let s = "patchbay-instructor:" + String(v).trim(), h = 2166136261 >>> 0;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h === PIN_HASH;
+}
 
 let on = false;
 const listeners = [];
@@ -134,7 +144,7 @@ function ask(ok) {
      deciding what to show on a projector deserves to know that this gate
      is a convenience rather than a lock. */
   p.textContent = "This keeps the answers out of a student's way rather than out of their "
-    + "reach — it is four digits in a file anybody can read. Nothing private is behind it.";
+    + "reach — it is four digits checked by a file anybody can read. Nothing private is behind it.";
 
   const lab = document.createElement("label");
   lab.setAttribute("for", "pin-in");
@@ -169,7 +179,7 @@ function ask(ok) {
     if (e.key === "Escape") { e.preventDefault(); close(); }
   }
   function tryIt() {
-    if (inp.value.trim() === PIN) { close(); ok(); return; }
+    if (pinOk(inp.value)) { close(); ok(); return; }
     err.hidden = false;
     /* The words change as well as anything else. Nothing in this build
        says "wrong" with colour alone. */

@@ -17,7 +17,7 @@ import { rng } from "./rng.js";
 import { powerBench, outletBench, socketWords, RAILS, railInSpec } from "./bench-power.js";
 import { psuBench } from "./bench-psu.js";
 import { LOOM_CASES, LOOM_OPTS, MAINS_CASES, MAINS_OPTS, UPS_CASES, UPS_OPTS } from "./conn-cases.js";
-import { sixOptions } from "./options.js";
+import { sixOptions, placeAnswers } from "./options.js";
 
 /* A bench panel with its controls mapped straight off the parts, so a
    part added to a model cannot go missing from the list beside it. */
@@ -437,7 +437,11 @@ function powerPanel(s, opts) {
   };
 }
 
-export function buildStage(key, s) {
+/* What a student is shown: the stage as written, with every right answer
+   moved off the slot it was typed in (placeAnswers, in options.js). */
+export function buildStage(key, s) { return placeAnswers(buildStageAsWritten(key, s), s); }
+
+function buildStageAsWritten(key, s) {
 
   if (key === "brief") {
     return {

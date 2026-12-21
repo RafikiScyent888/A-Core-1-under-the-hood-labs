@@ -13,6 +13,7 @@
    table, so there is nothing to drift.
    ===================================================================== */
 import { rng } from "./rng.js";
+import { placeAnswers } from "./options.js";
 import { buildBench, verdictWords } from "./bench-build.js";
 
 /* ------------------------------------------------------------------
@@ -1088,7 +1089,11 @@ function flatBoardPanel(s, o) {
   };
 }
 
-export function buildStage(key, s) {
+/* What a student is shown: the stage as written, with every right answer
+   moved off the slot it was typed in (placeAnswers, in options.js). */
+export function buildStage(key, s) { return placeAnswers(buildStageAsWritten(key, s), s); }
+
+function buildStageAsWritten(key, s) {
   const P = s.profile;
 
   if (key === "brief") {

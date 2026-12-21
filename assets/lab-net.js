@@ -31,7 +31,7 @@
    ===================================================================== */
 
 import { rng } from "./rng.js";
-import { sixOptions } from "./options.js";
+import { sixOptions, placeAnswers } from "./options.js";
 import { netBench, hopWords, HOPS,
          connectorBench, rj45Bench, fibreBench } from "./bench-net.js";
 
@@ -593,7 +593,11 @@ function pathPanel(s, opts) {
 
 /* --------------------------------------------------------------------- */
 
-export function buildStage(key, s) {
+/* What a student is shown: the stage as written, with every right answer
+   moved off the slot it was typed in (placeAnswers, in options.js). */
+export function buildStage(key, s) { return placeAnswers(buildStageAsWritten(key, s), s); }
+
+function buildStageAsWritten(key, s) {
 
   /* ---- 2.7 : the link ------------------------------------------------ */
   if (key === "brief") {

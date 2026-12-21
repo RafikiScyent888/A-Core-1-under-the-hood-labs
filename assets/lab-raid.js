@@ -16,7 +16,7 @@
    481203 marked me wrong" and the exact array comes back.
    ===================================================================== */
 import { rng } from "./rng.js";
-import { sixOptions } from "./options.js";
+import { sixOptions, placeAnswers } from "./options.js";
 import { makeArray, pull, insert, tick, capacityTB, toleranceGuaranteed } from "./array.js";
 import { raidBench, bayWords } from "./bench-raid.js";
 
@@ -562,7 +562,11 @@ function benchPanel(s) {
   };
 }
 
-export function buildStage(key, s) {
+/* What a student is shown: the stage as written, with every right answer
+   moved off the slot it was typed in (placeAnswers, in options.js). */
+export function buildStage(key, s) { return placeAnswers(buildStageAsWritten(key, s), s); }
+
+function buildStageAsWritten(key, s) {
   const L = LEVELS[s.best];
 
   if (key === "brief") {
