@@ -979,6 +979,12 @@ import { spawnSync } from "child_process";
     exercise: nine devices into three outlets, which the one-item-per-slot
     asker could not express at all. Driven rather than read. */
  ["assign many-to-one", "assign-multi.mjs", []],
+ /* Both directions (21 December 2026). Only a hash of the PIN is in this public repo now, so the real PIN must still open
+    instructor mode (job sheet and answers) and nothing else may. The contrast sweep above types the PIN too but measures
+    whatever is on screen if the job sheet never comes, so it cannot fail on this. --calibrate plants a changed hash and a
+    test that lets anything in, and each must fail on its own arm. */
+ ["instructor PIN", "instructor-pin.mjs", []],
+ ["instructor PIN calibrated", "instructor-pin.mjs", ["--calibrate"]],
  /* Both directions. `ring` in shape.js turned its copies the wrong way on
     the X and Z axes for the whole life of this build, so anything not
     square in the plane of the ring came out up to ninety degrees off

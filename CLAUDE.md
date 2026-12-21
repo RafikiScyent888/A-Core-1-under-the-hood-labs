@@ -1461,9 +1461,19 @@ and the PIN was in plain text in six of its files (`instructor.js`, `app.js`,
 `instructor.js` keeps only an FNV-1a hash of it (`PIN_HASH`, `pinOk`, the same
 function and salt as Patch Bay, the SOC and the Core 2 laptop), and
 `verify/verify.mjs` reads it from `CWP_PIN`: run the suite with `CWP_PIN` set to
-the PIN in the owner's standing instructions. Older commits still hold it;
-removing it from history needs a force-push to `main`, not done without the
-owner's word.
+the PIN in the owner's standing instructions. Older commits still hold it; the
+owner, 21 December 2026: "Leave history as is".
+
+**`verify/instructor-pin.mjs` proves the PIN still gets in** (the owner asked:
+"The Pin needs to work with the updated verison. Does it?"). The contrast sweep
+in `verify.mjs` types the PIN but measures whatever is on screen if the job
+sheet never opens, so it would pass with instructor mode broken. This check
+drives a fresh page each time: a wrong PIN is refused in words and nothing turns
+on; the PIN opens instructor mode (the page marked, the prompt closed, the job
+sheet listing all eight labs); the answers show inside a running lab; the PIN
+with spaces round it still gets in; a reload turns it off. `--calibrate` serves
+`instructor.js` with the hash changed and with the test letting anything in:
+each fails on its own arm (2 of 2). Both directions run in `verify.mjs`.
 
 **It does not persist.** A `let`, not localStorage, so it is gone on reload —
 these are shared classroom machines, and a mode that survived the instructor
