@@ -985,6 +985,12 @@ import { spawnSync } from "child_process";
     test that lets anything in, and each must fail on its own arm. */
  ["instructor PIN", "instructor-pin.mjs", []],
  ["instructor PIN calibrated", "instructor-pin.mjs", ["--calibrate"]],
+ /* Both directions (22 December 2026). The runner prints "Right." or "Not yet." in bold before every reason, and 22
+    questions' reasons began with the same word ("Right. Right."). Every reason over every job, through sayOnce, and the
+    page driven to one such question per lab. --calibrate plants sayOnce doing nothing, the runner not calling it, and
+    sayOnce taking "Right" off any sentence. */
+ ["the verdict said once", "one-verdict.mjs", []],
+ ["the verdict said once, calibrated", "one-verdict.mjs", ["--calibrate"]],
  /* Both directions. `ring` in shape.js turned its copies the wrong way on
     the X and Z axes for the whole life of this build, so anything not
     square in the plane of the ring came out up to ninety degrees off

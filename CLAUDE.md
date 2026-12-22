@@ -1777,8 +1777,16 @@ this file's notes and the code, each calibrated with planted faults, and run in 
   taken away, `mountScene` returning nothing, the part controls renamed, a stale `UNMARKED` entry): 4 of 4 caught.
   `STAGE_MACHINES_TRACE=1` prints a line per job.
 
-Known, not changed: 21 questions show "Right. Right." when answered, because their reason begins "Right" and the runner adds "Right. "
-before it (e.g. RAID `parity-what`).
+## The verdict said once (22 December 2026)
+
+The owner: "Do the small fixes". The runner prints "Right." or "Not yet." in bold before every reason, and reasons written to
+stand alone began with the same word: 21 questions read "Right. Right. ..." (e.g. RAID `parity-what`) and the printer's wear
+question read "Not yet. Not yet. ...". `assets/verdict.js` (`sayOnce`) takes the reason's own verdict off when it is followed by
+a full stop, a colon, an exclamation mark or a spaced dash, and capitalises what is left; "Right capacity, but slower" and
+"Right-click" are sentences and stay. Two reasons that began "Right" as part of a sentence were reworded at source: the build
+shelf's fast-clock CPU ("Right for this." dropped) and the RAID spare's explain ("That is the failed bay, and a spare that
+matches."). `verify/one-verdict.mjs` holds it in Node over every job and on the page (one question per lab driven), both
+directions in `verify.mjs`; calibrated 4 of 4.
 
 ## Checks: `verify/` (need Playwright and Chromium; not needed to run the site)
 

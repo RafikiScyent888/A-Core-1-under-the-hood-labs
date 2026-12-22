@@ -1144,7 +1144,7 @@ function buildStageAsWritten(key, s) {
       cpu: [
         { key: "cpu-lo", label: "6-core, 4.9 GHz", sub: "£210 · fast clock, few cores",
           good: P2.needs.cores < 3,
-          why: P2.needs.cores < 3 ? "Right for this. The work is not spread across many cores, so clock speed is what it feels."
+          why: P2.needs.cores < 3 ? "The work is not spread across many cores, so clock speed is what it feels."
              : "Only six cores. This workload spreads across everything you give it and will sit waiting." },
         { key: "cpu-hi", label: "16-core, 4.1 GHz", sub: "£640 · many cores, lower clock",
           good: P2.needs.cores >= 3,

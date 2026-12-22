@@ -39,6 +39,7 @@
    ===================================================================== */
 import { makeTracker, guidanceFor } from "./hints.js";
 import * as INSTRUCTOR from "./instructor.js";
+import { sayOnce } from "./verdict.js";
 
 export function createRunner(host, opts) {
   /* THE LAB REGISTRY ENTRY, not the lab module — the comment here said
@@ -254,6 +255,9 @@ export function createRunner(host, opts) {
     fb.textContent = "";
     fb.className = "fb " + (ok ? "fb-ok" : "fb-no");
     fb.appendChild(el("strong", null, ok ? "Right. " : "Not yet. "));
+    /* The bold verdict is the only one: a reason that opens with its own
+       "Right." or "Not yet." has it taken off (verdict.js). */
+    why = sayOnce(ok, why);
     if (why) fb.appendChild(document.createTextNode(why));
     if (!ok) showGuidance(q, host2);
   }

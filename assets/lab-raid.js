@@ -1118,7 +1118,7 @@ function buildStageAsWritten(key, s) {
           const sp = s.spares.filter(function (x) { return x.key === filled[bay]; })[0];
           return { ok: !!sp.ok, why: sp.why };
         },
-        explain: "Right bay, right spare. Capacity and speed have to match; interface does not — SATA and SAS rebuild the same."
+        explain: "That is the failed bay, and a spare that matches. Capacity and speed have to match; interface does not — SATA and SAS rebuild the same."
       }]
     };
   }
