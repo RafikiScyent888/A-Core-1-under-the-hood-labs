@@ -12,9 +12,13 @@
      reading face — which is not a neutral thing to do to somebody who needs
      the setting. -->
 <script>
+  /* Reading: the program's one setting, "cwp-easier-reading" ("1" on); the
+     lab's old key counts only until it is set, and "on" there carries over.
+     This must stay in step with `read()` in reading.js. */
   try {
-    document.documentElement.setAttribute("data-reading",
-      localStorage.getItem("uthl.reading.v1") === "dyslexia" ? "dyslexia" : "default");
+    var easy = localStorage.getItem("cwp-easier-reading");
+    if (easy === null && localStorage.getItem("uthl.reading.v1") === "dyslexia") { easy = "1"; localStorage.setItem("cwp-easier-reading", "1"); }
+    document.documentElement.setAttribute("data-reading", easy === "1" ? "dyslexia" : "default");
   } catch (e) { document.documentElement.setAttribute("data-reading", "default"); }
   /* Theme, same reason: a module is deferred, so setting this from app.js
      would paint dark and then flash to light. DARK IS THE DEFAULT and the

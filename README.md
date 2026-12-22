@@ -170,7 +170,9 @@ one lab does not download the engine for six.
 
 A **dyslexia-friendly toggle** sits at the top of the page. It is applied
 before the page paints and remembered across sessions, so nobody who needs it
-has to watch the page reflow. Wider letter and word spacing, taller lines, a
+has to watch the page reflow. It is the program's one Easier reading setting
+(`cwp-easier-reading`), so switched on at any Cyber Warrior site it is on here,
+and the other way round. Wider letter and word spacing, taller lines, a
 shorter measure, no italics, nothing justified, no uppercase labels.
 
 Nothing is downloaded for it. The font stack names OpenDyslexic, Atkinson

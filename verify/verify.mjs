@@ -991,6 +991,12 @@ import { spawnSync } from "child_process";
     sayOnce taking "Right" off any sentence. */
  ["the verdict said once", "one-verdict.mjs", []],
  ["the verdict said once, calibrated", "one-verdict.mjs", ["--calibrate"]],
+ /* Both directions (22 December 2026). Dyslexia-friendly text is the program's one Easier reading setting, cwp-easier-reading:
+    nothing saved, on and off from another site, the lab's old key alone (on carried over), the switch ticked, reloaded and
+    unticked, and the switch showing the setting. --calibrate plants the old key read, no carry-over, the old key winning, and
+    the switch saving the old key. */
+ ["easier reading shared", "reading-shared.mjs", []],
+ ["easier reading shared, calibrated", "reading-shared.mjs", ["--calibrate"]],
  /* Both directions. `ring` in shape.js turned its copies the wrong way on
     the X and Z axes for the whole life of this build, so anything not
     square in the plane of the ring came out up to ninety degrees off

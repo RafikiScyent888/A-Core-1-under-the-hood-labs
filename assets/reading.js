@@ -34,16 +34,28 @@
    the page change under them is not a neutral cost.
    ===================================================================== */
 
-const KEY = "uthl.reading.v1";
+/* The program's one Easier reading setting, "1" on and "0" off: the one the
+   hub, the test banks and every site with the Easier reading button use, so
+   a student who turns it on anywhere in the program finds it on here, and
+   the other way round. This lab kept its own until 22 December 2026
+   ("uthl.reading.v1", dyslexia | default), so a choice made here never
+   reached the other sites. Until the shared one has been set anywhere, the
+   old one still counts, and "on" there is carried over. The head script in
+   index.html does the same before the page paints: keep the two in step. */
+const KEY = "cwp-easier-reading", OLD_KEY = "uthl.reading.v1";
 
 /* Storage throws outright in a private window, a browser set to block site
    data, or a thumbnailer. A remembered preference is worth having; losing
    it must never take the page down. */
 function read() {
-  try { return localStorage.getItem(KEY) || "default"; } catch (e) { return "default"; }
+  try {
+    let v = localStorage.getItem(KEY);
+    if (v === null && localStorage.getItem(OLD_KEY) === "dyslexia") { v = "1"; localStorage.setItem(KEY, "1"); }
+    return v === "1" ? "dyslexia" : "default";
+  } catch (e) { return "default"; }
 }
 function write(v) {
-  try { localStorage.setItem(KEY, v); } catch (e) { /* fine */ }
+  try { localStorage.setItem(KEY, v === "dyslexia" ? "1" : "0"); } catch (e) { /* fine */ }
 }
 
 export function current() { return read(); }
@@ -86,14 +98,14 @@ export function mountToggle(host) {
 
   const note = document.createElement("span");
   note.className = "reading-note";
-  note.textContent = "Wider spacing, shorter lines, no italics. Stays on.";
+  note.textContent = "Wider spacing, shorter lines, no italics. Stays on, on every Cyber Warrior site.";
 
   box.addEventListener("change", () => {
     set(box.checked ? "dyslexia" : "default");
     /* Say what happened. A student using a screen reader gets no feedback
        at all from a visual reflow. */
     note.textContent = box.checked
-      ? "Dyslexia-friendly text is on, and will stay on next time."
+      ? "Dyslexia-friendly text is on, and will stay on next time, here and on every Cyber Warrior site."
       : "Dyslexia-friendly text is off.";
   });
 

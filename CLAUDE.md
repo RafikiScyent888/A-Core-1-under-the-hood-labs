@@ -1788,6 +1788,17 @@ shelf's fast-clock CPU ("Right for this." dropped) and the RAID spare's explain 
 matches."). `verify/one-verdict.mjs` holds it in Node over every job and on the page (one question per lab driven), both
 directions in `verify.mjs`; calibrated 4 of 4.
 
+## Dyslexia-friendly text is the program's one setting (22 December 2026)
+
+The owner: "Do the small fixes". The switch was saved under this lab's own key (`uthl.reading.v1`, dyslexia | default), so it
+never reached the other sites and theirs never reached this one. `assets/reading.js` and the head script in `index.html` now read
+and save the program's one Easier reading setting, `cwp-easier-reading` ("1" on, "0" off), the one the hub, the test banks and
+every site with the Easier reading button use. Until it has been set anywhere, the old key still counts, and "on" there is carried
+over. The switch's note says "Stays on, on every Cyber Warrior site." `verify/reading-shared.mjs` (both directions in
+`verify.mjs`): five cases in a fresh browser each, the switch ticked, reloaded and unticked, and the switch showing the setting.
+A side effect worth knowing: `verify/covers.mjs` seeds `cwp-easier-reading` for its "on" pass, which until now did nothing here;
+it now measures the lab with its reading face on.
+
 ## Checks: `verify/` (need Playwright and Chromium; not needed to run the site)
 
 `bash verify/all.sh` runs the program's tools on every page (see CySA-Sims' and Network-Sims' CLAUDE.md for how each works and was
